@@ -147,6 +147,54 @@ legend { font-size: 1.3rem; font-weight: 650; margin-bottom: 12px; }
 .field-note { margin: 4px 0 15px; }
 #receipt:not(:empty) { background: var(--soft); border-radius: 10px; padding: 12px; margin-top: 16px; }
 .catalog-page { padding-top: 42px; }
+#filters, #compare-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  padding: 16px 20px;
+  background: var(--panel);
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+#filters label { margin: 0; min-width: 0; font-size: .9rem; }
+#filters select { margin-top: 5px; max-width: 260px; }
+.catalog-action { color: var(--accent); background: transparent; border: 0; padding: 10px 0; font-weight: 600; }
+.catalog-action:hover { text-decoration: underline; }
+.product-card { position: relative; }
+.favorite-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.6rem/1 "Segoe UI Symbol", sans-serif;
+}
+.favorite-card[aria-pressed="true"] { color: var(--accent); }
+.card-check { display: flex; gap: 9px; align-items: center; cursor: pointer; }
+.card-body .card-check { margin: 12px 0 0; font-size: .92rem; }
+.card-check input { width: 18px; height: 18px; margin: 0; accent-color: #204eda; }
+.card-check:has(:disabled) { color: var(--muted); cursor: default; }
+#compare-bar { position: sticky; top: 80px; z-index: 2; background: var(--soft); border: 1px solid var(--line); }
+#compare-count { margin-right: auto; font-weight: 600; }
+#comparison { color: var(--ink); background: var(--paper); width: min(840px, 94%); border: 0; border-radius: 20px; padding: 24px; }
+#comparison::backdrop { background: rgb(15 26 50 / 55%); }
+#comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin-top: 16px; }
+#comparison-grid article { background: var(--panel); padding: 18px; border-radius: 14px; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 10px; }
+#comparison-grid strong { margin-top: auto; }
+@media (max-width: 767px) {
+  #compare-bar { top: 65px; gap: 8px 16px; padding: 10px 14px; }
+  #compare-count { width: 100%; font-size: .9rem; }
+  #filters label:not(.card-check) { flex: 1 1 230px; }
+  #filters select { max-width: 100%; }
+  #comparison .section-row { flex-direction: row; flex-wrap: wrap; gap: 0; }
+  #comparison h2 { font-size: 1.5rem; }
+  #comparison { padding: 16px; }
+}
 
 @media (max-width: 960px) {
   .quick { width: calc((100% - 16px)/2); }
