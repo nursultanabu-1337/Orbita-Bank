@@ -36,10 +36,10 @@
         <h2 id="account-overview-title">Обзор счетов</h2>
         <button id="balance-visibility" class="visibility-button" type="button" aria-pressed="false">Скрыть суммы</button>
       </div>
-      <div aria-label="Обзор счетов" class="account-grid">
-      <article class="balance-box"><span>Общий баланс</span><strong id="balance-total"></strong><a href="transfers.html" class="button light">Перевести деньги</a></article>
-      <article class="account-box"><img src="images/sputnik-card.jpg" alt=""><span>Карта «Спутник» ·· 2048</span><strong id="balance-card"></strong></article>
-      <article class="account-box"><img src="images/deposit-art.jpg" alt=""><span>Вклад «Орбита» · 12% годовых</span><strong id="balance-deposit"></strong></article>
+      <div class="account-grid">
+        <div class="balance-box"><span>Общий баланс</span><strong id="balance-total"></strong><a href="transfers.html" class="button light">Перевести деньги</a></div>
+        <div class="account-box"><img src="images/sputnik-card.jpg" alt=""><span>Карта «Спутник» ·· 2048</span><strong id="balance-card"></strong></div>
+        <div class="account-box"><img src="images/deposit-art.jpg" alt=""><span>Вклад «Орбита» · 12% годовых</span><strong id="balance-deposit"></strong></div>
       </div>
     </section>
     <section class="subsection"><h2>История операций</h2><div id="history" class="ledger"></div></section>
@@ -51,7 +51,7 @@
       <div class="goal-layout">
         <form id="goal-form" class="goal-form" novalidate>
           <label for="goal-name">Название цели</label>
-          <input id="goal-name" required placeholder="Например, первый взнос" aria-describedby="goal-name-error">
+          <input id="goal-name" maxlength="80" required placeholder="Например, первый взнос" aria-describedby="goal-name-error">
           <p id="goal-name-error" class="error"></p>
           <label for="goal-amount">Нужная сумма, ₸</label>
           <input id="goal-amount" type="number" min="10000" step="1000" required placeholder="Например, 1 000 000" aria-describedby="goal-amount-error">
@@ -61,7 +61,7 @@
           <p id="goal-date-error" class="error"></p>
           <button class="button" type="submit">Сохранить цель</button>
         </form>
-        <article id="goal-card" class="goal-card" aria-live="polite">
+        <div id="goal-card" class="goal-card" aria-live="polite">
           <p id="goal-empty" class="muted">Создайте цель, чтобы увидеть план накоплений.</p>
           <div id="goal-details" class="hidden">
             <div class="goal-heading"><span id="goal-name-output"></span><strong id="goal-percent"></strong></div>
@@ -69,7 +69,7 @@
             <p id="goal-current"></p>
             <dl class="goal-stats"><div><dt>Осталось накопить</dt><dd id="goal-remaining"></dd></div><div><dt>Нужно откладывать в месяц</dt><dd id="goal-monthly"></dd></div><div><dt>Целевая дата</dt><dd id="goal-date-output"></dd></div></dl>
           </div>
-        </article>
+        </div>
       </div>
     </section>
     <section id="savings" class="section" aria-labelledby="savings-title">
