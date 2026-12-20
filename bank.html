@@ -42,7 +42,29 @@
         <div class="account-box"><img src="images/deposit-art.jpg" alt=""><span>Вклад «Орбита» · 12% годовых</span><strong id="balance-deposit"></strong></div>
       </div>
     </section>
-    <section class="subsection"><h2>История операций</h2><div id="history" class="ledger"></div></section>
+    <section class="subsection" aria-labelledby="history-title">
+      <h2 id="history-title">История операций</h2>
+      <p class="muted">Суммы включают комиссию. Переводы между своими счетами не входят в расходы.</p>
+      <div id="history-filters">
+        <label>Тип перевода<select id="history-type">
+          <option value="">Все переводы</option><option value="orbita">В Орбита Банк</option>
+          <option value="external">В другой банк</option><option value="abroad">За рубеж</option>
+          <option value="own">Между своими счетами</option>
+        </select></label>
+        <label>Дата операции<input type="date" id="history-date"></label>
+        <label>От, ₸<input type="number" min="0" id="history-min" placeholder="0"></label>
+        <label>До, ₸<input type="number" min="0" id="history-max" placeholder="Без лимита"></label>
+        <button type="button" id="history-reset" class="catalog-action">Сбросить</button>
+      </div>
+      <div class="activity-grid">
+        <aside class="ledger" aria-labelledby="expense-title">
+          <h3 id="expense-title">Расходы по направлениям</h3>
+          <strong id="expense-total"></strong>
+          <div id="expense-bars"></div>
+        </aside>
+        <div class="ledger"><p class="muted" id="history-count" role="status"></p><div id="history"></div></div>
+      </div>
+    </section>
     <section id="goal" class="subsection goal-section" aria-labelledby="goal-title">
       <div class="goal-intro">
         <div><h2 id="goal-title">Цель накоплений</h2><p class="muted">План строится по сумме, которая сейчас лежит на вкладе.</p></div>
@@ -60,7 +82,15 @@
           <input id="goal-date" type="date" required aria-describedby="goal-date-error">
           <p id="goal-date-error" class="error"></p>
           <button class="button" type="submit">Сохранить цель</button>
+          <button id="goal-cancel" type="button" class="catalog-action" hidden>Отменить</button>
         </form>
+        <div id="forecast" class="goal-card" hidden>
+          <h3>Когда я достигну цели?</h3>
+          <p class="field-note">Первое пополнение через месяц. Расчёт учитывает остаток на вкладе и ежемесячные взносы без процентов.</p>
+          <label for="monthly-payment">Взнос в месяц, ₸</label>
+          <input id="monthly-payment" type="number" min="1" step="1" placeholder="Например, 50 000">
+          <p id="forecast-result" role="status"></p>
+        </div>
         <div id="goal-card" class="goal-card" aria-live="polite">
           <p id="goal-empty" class="muted">Создайте цель, чтобы увидеть план накоплений.</p>
           <div id="goal-details" class="hidden">
@@ -68,6 +98,10 @@
             <div class="progress-track" aria-hidden="true"><span id="goal-progress"></span></div>
             <p id="goal-current"></p>
             <dl class="goal-stats"><div><dt>Осталось накопить</dt><dd id="goal-remaining"></dd></div><div><dt>Нужно откладывать в месяц</dt><dd id="goal-monthly"></dd></div><div><dt>Целевая дата</dt><dd id="goal-date-output"></dd></div></dl>
+            <div class="goal-actions">
+              <button id="goal-edit" type="button" class="visibility-button">Изменить цель</button>
+              <button id="goal-delete" type="button" class="catalog-action">Удалить цель</button>
+            </div>
           </div>
         </div>
       </div>
