@@ -9,7 +9,7 @@ const refresh = document.querySelector("#refresh");
 function rowWithText(title, description) {
   const row = document.createElement("article");
   const body = document.createElement("div");
-  const heading = document.createElement("strong");
+  const heading = document.createElement("h3");
   const detail = document.createElement("p");
   heading.textContent = title;
   detail.className = "muted";

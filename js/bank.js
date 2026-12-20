@@ -97,11 +97,12 @@ function renderSavingsGoal() {
 }
 
 function validateSavingsGoal() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const nameMessage = goalNameInput.value.trim() === "" ? "Введите название цели." : "";
   const amount = Number(goalAmountInput.value);
   const amountMessage = !goalAmountInput.validity.valid || !Number.isInteger(amount) || amount < 10000 ? "Укажите сумму от 10 000 ₸ с шагом 1 000 ₸." : "";
-  const dateMessage = goalDateInput.value === "" || goalDateInput.value <= today ? "Выберите дату позже сегодняшнего дня." : "";
+  const dateMessage = !goalDateInput.validity.valid || new Date(goalDateInput.value + "T00:00:00") <= today ? "Выберите дату позже сегодняшнего дня." : "";
   showGoalError(goalNameInput, nameMessage);
   showGoalError(goalAmountInput, amountMessage);
   showGoalError(goalDateInput, dateMessage);
