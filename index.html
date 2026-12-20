@@ -10,7 +10,8 @@
   <script src="js/common.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/help.js" defer></script>
-  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/products.js" defer></script>
   <script src="js/tools.js" defer></script>
   <script src="js/reviews.js" defer></script>
 </head>
@@ -65,7 +66,7 @@
       <div class="quick-grid">
         <a class="quick" href="bank.html"><span class="service-icon icon-wallet" aria-hidden="true"></span><strong>Мой банк</strong><span>Баланс, вклады и история операций</span></a>
         <a class="quick" href="transfers.html"><span class="service-icon icon-transfer" aria-hidden="true"></span><strong>Перевести</strong><span>На карту, за рубеж или между счетами</span></a>
-        <a class="quick" href="cards.html"><span class="service-icon icon-cards" aria-hidden="true"></span><strong>Выбрать карту</strong><span>Восемь карт с разными условиями</span></a>
+        <a class="quick" href="cards.html"><span class="service-icon icon-cards" aria-hidden="true"></span><strong>Выбрать карту</strong><span>Сравнить условия обслуживания</span></a>
         <a class="quick" href="#reviews"><span class="service-icon icon-review" aria-hidden="true"></span><strong>Почитать отзывы</strong><span>Впечатления о сервисах банка</span></a>
       </div>
     </section>
@@ -87,7 +88,9 @@
       </section>
       <section>
         <h2>Подобрать карту</h2>
-        <form id="finder">
+        <p id="products-status" role="status" class="muted"></p>
+      <button id="products-retry" class="button small" hidden>Повторить</button>
+      <form id="finder">
           <label for="category">Где чаще покупаете?</label>
           <select id="category"><option value="">Все категории</option></select>
           <label for="budget">Обслуживание в месяц</label>

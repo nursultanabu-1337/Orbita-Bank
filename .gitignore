@@ -5,3 +5,5 @@ node_modules/
 cloudflare-public/
 .wrangler/
 npm-debug.log*
+.pgdata/
+.postgres.log

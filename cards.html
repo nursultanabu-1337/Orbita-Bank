@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/pages.css">
   <script src="js/common.js" defer></script>
-  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/products.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/application.js" defer></script>
 </head>
@@ -35,6 +36,8 @@
           <label>Обслуживание<select id="sort"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
         </div>
       </div>
+      <p id="products-status" role="status" class="muted"></p>
+      <button id="products-retry" class="button small" hidden>Повторить</button>
       <div id="cards" class="card-list"></div>
       <p id="empty" class="empty hidden" role="status">Таких карт не нашлось. Попробуйте «кафе» или «поездки».</p>
     </section>

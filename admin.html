@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление | Орбита Банк</title>
+  <link rel="icon" href="images/mark.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ledger.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body id="top">
+  <header class="header"><div class="container header-inner">
+    <a class="brand" href="index.html"><img src="images/mark.png" width="38" height="38" alt="">Орбита Банк</a>
+    <nav id="navigation" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="bank.html">Мой банк</a>
+      <a href="transfers.html">Переводы</a>
+      <a href="cards.html">Каталог карт</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-button" class="theme-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button id="menu-button" class="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </div></header>
+  <main class="container page-content">
+    <div class="section-row">
+      <h1>Управление</h1>
+      <button id="refresh" class="button small">Обновить</button>
+    </div>
+    <section class="subsection">
+      <h2>Учебные переводы</h2>
+      <p id="transfer-status" role="status" class="muted"></p>
+      <div id="submissions" class="admin-list"></div>
+    </section>
+    <div class="admin-columns subsection">
+      <section>
+        <h2>Добавить карту</h2>
+        <form id="add-card" class="admin-form">
+          <label>Название<input name="name" required maxlength="60" placeholder="Например, Орбита Плюс"></label>
+          <label>Категория<input name="category" required maxlength="40" placeholder="Например, Кафе"></label>
+          <label>Условия кешбэка<input name="benefit" required maxlength="150" placeholder="Например, 5% в кофейнях"></label>
+          <label>Обслуживание в месяц, ₸<input name="fee" type="number" min="0" max="1000000" step="1" required></label>
+          <label>Оформление<select name="image">
+            <option value="images/sputnik-card.jpg">Спутник</option>
+            <option value="images/horizon.jpg">Горизонт</option>
+            <option value="images/basket.jpg">Корзина</option>
+            <option value="images/pulse.jpg">Пульс</option>
+            <option value="images/route.jpg">Маршрут</option>
+            <option value="images/books.jpg">Полка</option>
+            <option value="images/cinema.jpg">Кадр</option>
+            <option value="images/rhythm.jpg">Ритм</option>
+          </select></label>
+          <button class="button">Добавить</button>
+          <p id="add-status" role="status"></p>
+        </form>
+      </section>
+      <section>
+        <h2>Карты в каталоге</h2>
+        <p id="card-status" role="status" class="muted"></p>
+        <div id="inventory" class="admin-list"></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><img width="32" height="32" src="images/mark.png" alt="">Орбита Банк</a></div></footer>
+</body>
+</html>
