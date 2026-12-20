@@ -117,6 +117,7 @@ input::placeholder { color: var(--muted); }
 .catalog-tools input { width: 230px; }
 .card-list { display: flex; flex-wrap: wrap; gap: 16px; }
 .product-card {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   width: calc((100% - 48px) / 4);

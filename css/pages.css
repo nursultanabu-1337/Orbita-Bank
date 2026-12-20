@@ -20,6 +20,7 @@ nav a[aria-current="page"]::after { content: ""; display: block; height: 2px; ba
   background: var(--panel);
   overflow-wrap: anywhere;
 }
+.admin-list h3 { font-size: 1rem; line-height: 1.5; letter-spacing: normal; }
 .admin-list article > div { min-width: 0; }
 .remove-card { background: var(--paper); color: var(--error); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
 button:disabled { opacity: .65; cursor: wait; }
@@ -117,18 +118,18 @@ blockquote { margin: 0; }
 .ledger-row strong { white-space: nowrap; }
 .goal-intro { align-items: flex-end; }
 .goal-intro > div p { margin-top: 6px; }
-.goal-status { color: var(--accent); font-weight: 650; }
+#goal-status { color: var(--accent); font-weight: 650; }
 .goal-layout { display: flex; gap: 24px; margin-top: 18px; }
 .goal-form, .goal-card { flex: 1; min-width: 0; }
 .goal-card { align-self: stretch; border-radius: 18px; padding: 26px; background: var(--panel); }
-.goal-heading { align-items: baseline; font-size: 1.2rem; font-weight: 700; }
+.goal-heading { overflow-wrap: anywhere; align-items: baseline; font-size: 1.2rem; font-weight: 700; }
 .goal-heading strong { font-size: 1.75rem; color: var(--accent); }
 .progress-track { height: 11px; margin: 16px 0 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 200ms ease; }
 .goal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 0; }
 .goal-stats div { border-top: 1px solid var(--line); padding-top: 10px; }
 .goal-stats dt { color: var(--muted); font-size: 0.82rem; }
-.goal-stats dd { margin: 4px 0 0; font-weight: 700; }
+.goal-stats dd { overflow-wrap: anywhere; margin: 4px 0 0; font-weight: 700; }
 
 /* Переводы */
 .transfer-layout { display: flex; align-items: flex-start; gap: 24px; }
