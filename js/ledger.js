@@ -30,7 +30,7 @@ function calculateAccounts(transfers) {
       balances[destination] += amount;
       title = accountNames[source] + " → " + accountNames[destination];
     }
-    balances.history.push({ title, amount: amount + fee });
+    balances.history.push({ title, direction, date: transfer.created_at, amount: amount + fee });
   }
   return balances;
 }
