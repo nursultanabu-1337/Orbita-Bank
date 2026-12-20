@@ -240,3 +240,29 @@ legend { font-size: 1.3rem; font-weight: 650; margin-bottom: 12px; }
 .transfer-entry .field-note { margin-bottom: 0; }
 .transfer-actions { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .transfer-actions button:disabled { opacity: .6; cursor: wait; }
+
+/* История и план накоплений */
+#history-filters, .goal-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 18px; }
+#history-filters label { flex: 1 1 145px; min-width: 0; margin: 0; font-size: .9rem; }
+#history-filters label:first-child { flex-basis: 225px; }
+#history-filters input, #history-filters select { min-width: 0; margin-top: 5px; height: 46px; }
+.activity-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 20px; align-items: start; }
+.activity-grid .ledger { min-width: 0; }
+#expense-total { display: block; margin: 4px 0 14px; font-size: 1.65rem; }
+.expense-line { margin-top: 14px; }
+.expense-line div, .ledger-row { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+.expense-line .progress-track { height: 8px; margin: 5px 0; }
+.ledger-row small { display: block; color: var(--muted); }
+#history { max-height: 360px; overflow: auto; }
+#forecast-result { margin-top: 14px; font-weight: 650; color: var(--accent); }
+#goal-cancel { margin-left: 10px; }
+@media (max-width: 800px) {
+  .activity-grid { grid-template-columns: 1fr; gap: 0; }
+  #history-filters label:first-child { flex-basis: 100%; }
+}
+
+@media (max-width: 540px) {
+  #history-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #history-filters label:nth-child(-n+2), #history-reset { grid-column: 1 / -1; }
+  #history-reset { justify-self: start; }
+}
