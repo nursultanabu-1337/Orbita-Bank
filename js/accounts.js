@@ -30,7 +30,7 @@ async function refreshAccounts(render) {
     if (version !== accountVersion) return;
     saveAccounts(calculateAccounts(rows));
     walletStatus.textContent = "";
-    render();
+    render(rows);
   } catch (error) {
     walletStatus.textContent = error.message + " Суммы могут быть устаревшими.";
   }
