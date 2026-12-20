@@ -32,6 +32,10 @@
     <p id="wallet-status" role="status" class="muted"></p>
     <div class="transfer-layout">
       <form id="transfer-form" novalidate>
+        <div id="favorites-group" hidden>
+          <label for="favorite-recipient">Избранные получатели</label>
+          <select id="favorite-recipient"></select>
+        </div>
         <fieldset><legend>Куда перевести?</legend><div class="type-grid">
           <label class="type-choice"><input type="radio" name="transfer-type" value="orbita" checked>На карту Орбита Банка</label>
           <label class="type-choice"><input type="radio" name="transfer-type" value="external">На карту другого банка</label>
@@ -47,6 +51,8 @@
         <div id="recipient-group" class="hidden"><label for="recipient">Куда зачислить</label>
           <select id="recipient" aria-describedby="recipient-error"></select><p id="recipient-error" class="error"></p>
         </div>
+        <button id="save-recipient" type="button" class="catalog-action">☆ В избранное</button>
+        <p id="favorite-status" role="status" class="muted"></p>
         <label for="transfer-amount">Сумма, ₸</label><input id="transfer-amount" type="number" min="1" step="1" placeholder="Введите сумму" aria-describedby="transfer-amount-error">
         <p id="transfer-amount-error" class="error"></p>
         <label for="message">Сообщение <span class="optional">(по желанию)</span></label>
@@ -58,6 +64,11 @@
       <aside class="transfer-summary"><h2>Детали перевода</h2>
         <dl><dt>Направление</dt><dd id="direction"></dd><dt>Комиссия</dt><dd id="fee"></dd><dt>Всего к списанию</dt><dd id="debit"></dd></dl>
         <p class="muted" id="transfer-note"></p><a href="bank.html" class="text-link">Открыть «Мой банк»</a>
+        <section id="recent-transfers" hidden>
+          <h2>Последние переводы</h2>
+          <p class="field-note">«Повторить» заполнит форму. Проверьте данные перед отправкой.</p>
+          <div id="transfer-list"></div>
+        </section>
       </aside>
     </div>
   </main>
