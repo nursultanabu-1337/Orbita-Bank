@@ -33,14 +33,37 @@
         <div><h1 id="catalog-title">Каталог карт</h1><p class="muted">Сравните кешбэк и стоимость обслуживания.</p></div>
         <div class="catalog-tools">
           <label>Поиск по картам<input id="search" type="search" placeholder="Название или категория"></label>
-          <label>Обслуживание<select id="sort"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+          <label>Сортировка<select id="sort"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
         </div>
       </div>
       <p id="products-status" role="status" class="muted"></p>
       <button id="products-retry" class="button small" hidden>Повторить</button>
+      <div id="filters" hidden>
+        <label>Категория<select id="card-category"><option value="">Все категории</option></select></label>
+        <label>Обслуживание в месяц<select id="fee-limit">
+          <option value="">Любая стоимость</option>
+          <option value="0">Бесплатно</option>
+          <option value="300">До 300 ₸ включительно</option>
+          <option value="500">До 500 ₸ включительно</option>
+        </select></label>
+        <label class="card-check"><input type="checkbox" id="favorites-only">Только избранные</label>
+        <button type="button" id="reset-filters" class="catalog-action">Сбросить фильтры</button>
+      </div>
+      <div id="compare-bar" hidden>
+        <span id="compare-count" role="status"></span>
+        <button type="button" class="button small" id="compare-open">Сравнить</button>
+        <button type="button" class="catalog-action" id="compare-clear">Очистить</button>
+      </div>
+      <dialog id="comparison" aria-labelledby="comparison-title">
+        <div class="section-row">
+          <h2 id="comparison-title">Сравнение карт</h2>
+          <button class="catalog-action" type="button" id="compare-close">Закрыть</button>
+        </div>
+        <div id="comparison-grid"></div>
+      </dialog>
       <h2 class="visually-hidden">Доступные карты</h2>
       <div id="cards" class="card-list"></div>
-      <p id="empty" class="empty hidden" role="status">Таких карт не нашлось. Попробуйте «кафе» или «поездки».</p>
+      <p id="empty" class="empty hidden" role="status">Подходящих карт нет. Измените условия поиска или сбросьте фильтры.</p>
     </section>
     <section id="application" class="section application" aria-labelledby="application-title">
       <div class="application-intro">
