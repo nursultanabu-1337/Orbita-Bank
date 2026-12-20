@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Переводы | Орбита Банк</title>
+  <link rel="icon" href="images/mark.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/accounts.js" defer></script>
+  <script src="js/transfers.js" defer></script>
+</head>
+<body id="top">
+  <header class="header"><div class="container header-inner">
+    <a class="brand" href="index.html"><img src="images/mark.png" width="38" height="38" alt="">Орбита Банк</a>
+    <nav id="navigation" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="bank.html">Мой банк</a>
+      <a href="transfers.html" aria-current="page">Переводы</a>
+      <a href="cards.html">Каталог карт</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-button" class="theme-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button id="menu-button" class="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </div></header>
+  <main class="container page-content">
+    <div class="page-title"><h1>Переводы</h1><p>Выберите направление и заполните учебный перевод.</p></div>
+    <div class="transfer-layout">
+      <form id="transfer-form" novalidate>
+        <fieldset><legend>Куда перевести?</legend><div class="type-grid">
+          <label class="type-choice"><input type="radio" name="transfer-type" value="orbita" checked>На карту Орбита Банка</label>
+          <label class="type-choice"><input type="radio" name="transfer-type" value="external">На карту другого банка</label>
+          <label class="type-choice"><input type="radio" name="transfer-type" value="abroad">Международный перевод</label>
+          <label class="type-choice"><input type="radio" name="transfer-type" value="own">Между своими счетами</label>
+        </div></fieldset>
+        <label for="source">Счёт списания</label><select id="source"><option value="card">Карта «Спутник» ·· 2048</option><option value="deposit">Вклад «Орбита»</option></select>
+        <p class="field-note" id="available"></p>
+        <div id="phone-group"><label for="recipient-phone">Телефон получателя</label>
+          <input type="tel" pattern="[+]7[0-9]{10}" id="recipient-phone" placeholder="+77001234567" aria-describedby="recipient-phone-error">
+          <p id="recipient-phone-error" class="error"></p>
+        </div>
+        <div id="recipient-group" class="hidden"><label for="recipient">Куда зачислить</label>
+          <select id="recipient" aria-describedby="recipient-error"></select><p id="recipient-error" class="error"></p>
+        </div>
+        <label for="transfer-amount">Сумма, ₸</label><input id="transfer-amount" type="number" min="1" step="1" placeholder="Введите сумму" aria-describedby="transfer-amount-error">
+        <p id="transfer-amount-error" class="error"></p>
+        <label for="message">Сообщение <span class="optional">(по желанию)</span></label>
+        <textarea id="message" maxlength="300" rows="2" aria-describedby="transfer-counter"></textarea>
+        <p id="transfer-counter" class="counter">0 / 300</p>
+        <button class="button" type="submit">Выполнить учебный перевод</button>
+        <p id="receipt" role="status"></p>
+      </form>
+      <aside class="transfer-summary"><h2>Детали перевода</h2>
+        <dl><dt>Направление</dt><dd id="direction"></dd><dt>Комиссия</dt><dd id="fee"></dd><dt>Всего к списанию</dt><dd id="debit"></dd></dl>
+        <p class="muted" id="transfer-note"></p><a href="bank.html" class="text-link">Открыть «Мой банк»</a>
+      </aside>
+    </div>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><img width="32" height="32" src="images/mark.png" alt="">Орбита Банк</a></div></footer>
+</body>
+</html>

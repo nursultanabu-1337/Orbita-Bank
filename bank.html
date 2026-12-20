@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой банк | Орбита Банк</title>
+  <link rel="icon" href="images/mark.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/accounts.js" defer></script>
+  <script src="js/bank.js" defer></script>
+  <script src="js/savings.js" defer></script>
+</head>
+<body id="top">
+  <header class="header"><div class="container header-inner">
+    <a class="brand" href="index.html"><img src="images/mark.png" width="38" height="38" alt="">Орбита Банк</a>
+    <nav id="navigation" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="bank.html" aria-current="page">Мой банк</a>
+      <a href="transfers.html">Переводы</a>
+      <a href="cards.html">Каталог карт</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-button" class="theme-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button id="menu-button" class="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </div></header>
+  <main class="container page-content">
+    <div class="page-title"><h1>Мой банк</h1><p>Ваши деньги и операции в учебном кабинете.</p></div>
+    <section class="account-overview" aria-labelledby="account-overview-title">
+      <div class="section-row">
+        <h2 id="account-overview-title">Обзор счетов</h2>
+        <button id="balance-visibility" class="visibility-button" type="button" aria-pressed="false">Скрыть суммы</button>
+      </div>
+      <div aria-label="Обзор счетов" class="account-grid">
+      <article class="balance-box"><span>Общий баланс</span><strong id="balance-total"></strong><a href="transfers.html" class="button light">Перевести деньги</a></article>
+      <article class="account-box"><img src="images/sputnik-card.jpg" alt=""><span>Карта «Спутник» ·· 2048</span><strong id="balance-card"></strong></article>
+      <article class="account-box"><img src="images/deposit-art.jpg" alt=""><span>Вклад «Орбита» · 12% годовых</span><strong id="balance-deposit"></strong></article>
+      </div>
+    </section>
+    <section class="subsection"><h2>История операций</h2><div id="history" class="ledger"></div></section>
+    <section id="goal" class="subsection goal-section" aria-labelledby="goal-title">
+      <div class="goal-intro">
+        <div><h2 id="goal-title">Цель накоплений</h2><p class="muted">План строится по сумме, которая сейчас лежит на вкладе.</p></div>
+        <p id="goal-status" role="status"></p>
+      </div>
+      <div class="goal-layout">
+        <form id="goal-form" class="goal-form" novalidate>
+          <label for="goal-name">Название цели</label>
+          <input id="goal-name" required placeholder="Например, первый взнос" aria-describedby="goal-name-error">
+          <p id="goal-name-error" class="error"></p>
+          <label for="goal-amount">Нужная сумма, ₸</label>
+          <input id="goal-amount" type="number" min="10000" step="1000" required placeholder="Например, 1 000 000" aria-describedby="goal-amount-error">
+          <p id="goal-amount-error" class="error"></p>
+          <label for="goal-date">Желаемая дата</label>
+          <input id="goal-date" type="date" required aria-describedby="goal-date-error">
+          <p id="goal-date-error" class="error"></p>
+          <button class="button" type="submit">Сохранить цель</button>
+        </form>
+        <article id="goal-card" class="goal-card" aria-live="polite">
+          <p id="goal-empty" class="muted">Создайте цель, чтобы увидеть план накоплений.</p>
+          <div id="goal-details" class="hidden">
+            <div class="goal-heading"><span id="goal-name-output"></span><strong id="goal-percent"></strong></div>
+            <div class="progress-track" aria-hidden="true"><span id="goal-progress"></span></div>
+            <p id="goal-current"></p>
+            <dl class="goal-stats"><div><dt>Осталось накопить</dt><dd id="goal-remaining"></dd></div><div><dt>Нужно откладывать в месяц</dt><dd id="goal-monthly"></dd></div><div><dt>Целевая дата</dt><dd id="goal-date-output"></dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="savings" class="section" aria-labelledby="savings-title">
+      <h2 id="savings-title">Накопления</h2>
+      <div class="savings-panel">
+        <div class="savings-input">
+          <h3>Калькулятор вклада</h3>
+          <p class="muted">Выберите сумму и срок. Проценты начисляются один раз в конце срока.</p>
+          <div class="range-row"><label for="amount">Сумма вклада</label><output id="amount-label" for="amount">100 000 ₸</output></div>
+          <input id="amount" type="range" min="10000" max="1000000" step="10000" value="100000">
+          <div class="range-limits"><span>10 000 ₸</span><span>1 000 000 ₸</span></div>
+          <label for="months">Срок вклада</label>
+          <select id="months"><option value="3">3 месяца</option><option value="6">6 месяцев</option><option value="12" selected>12 месяцев</option></select>
+        </div>
+        <div class="savings-result">
+          <span>Сумма в конце срока</span>
+          <strong id="total">112 000 ₸</strong>
+          <div class="result-line"><span>Доход по вкладу</span><b id="interest">12 000 ₸</b></div>
+          <div class="result-line"><span>Годовая ставка</span><b>12%</b></div>
+          <a class="button light" href="transfers.html#own">Пополнить вклад</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><img width="32" height="32" src="images/mark.png" alt="">Орбита Банк</a></div></footer>
+</body>
+</html>

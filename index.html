@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная | Орбита Банк</title>
+  <link rel="icon" href="images/mark.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/help.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/reviews.js" defer></script>
+</head>
+<body id="top">
+  <header class="header"><div class="container header-inner">
+    <a class="brand" href="index.html"><img src="images/mark.png" width="38" height="38" alt="">Орбита Банк</a>
+    <nav id="navigation" aria-label="Основное меню">
+      <a href="index.html" aria-current="page">Главная</a>
+      <a href="bank.html">Мой банк</a>
+      <a href="transfers.html">Переводы</a>
+      <a href="cards.html">Каталог карт</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-button" class="theme-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button id="menu-button" class="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </div></header>
+  <main class="container page-content">
+    <h1 class="visually-hidden">Главная страница Орбита Банка</h1>
+    <section id="offers" class="promos" tabindex="0" aria-label="Акции и новости">
+      <div class="slides">
+        <div class="slide-track">
+        <article class="slide slide-card" aria-label="Предложение 1 из 4">
+          <picture><source media="(max-width: 767px)" srcset="images/mobile-card.jpg"><img class="banner-image" draggable="false" src="images/banner-card.jpg" alt="Синяя дебетовая карта с серебряным кольцом"></picture>
+          <div class="slide-copy"><span class="eyebrow">Дебетовая карта</span><h2>Карта «Спутник»</h2><p>3% кешбэка в кафе и кофейнях. Обслуживание за 0 ₸ в месяц.</p>
+            <a href="cards.html#sputnik" class="button">Посмотреть карту</a>
+          </div>
+        </article>
+        <article class="slide slide-deposit" aria-label="Предложение 2 из 4">
+          <picture><source media="(max-width: 767px)" srcset="images/mobile-deposit.jpg"><img class="banner-image" draggable="false" src="images/banner-deposit.jpg" alt="Стопки монет и бирюзовая стеклянная сфера"></picture>
+          <div class="slide-copy"><span class="eyebrow">Предложение по вкладу</span><h2>12% на накопления</h2><p>Выберите сумму и срок вклада. Калькулятор покажет, сколько вы получите в конце срока.</p>
+            <a href="bank.html#savings" class="button">Рассчитать доход</a>
+          </div>
+        </article>
+        <article class="slide slide-film" aria-label="Предложение 3 из 4">
+          <picture><source media="(max-width: 767px)" srcset="images/mobile-film.jpg"><img class="banner-image" draggable="false" src="images/banner-film.jpg" alt="Красная кинокамера и билет"></picture>
+          <div class="slide-copy"><span class="eyebrow">Предложение для киноманов</span><h2>5% за билеты в кино</h2><p>Оплачивайте билеты картой «Кадр». Обслуживание карты бесплатное.</p>
+            <a href="cards.html#cinema" class="button">Посмотреть «Кадр»</a>
+          </div>
+        </article>
+        <article class="slide slide-send" aria-label="Предложение 4 из 4">
+          <picture><source media="(max-width: 767px)" srcset="images/mobile-send.jpg"><img class="banner-image" draggable="false" src="images/banner-send.jpg" alt="Переплетённые синие и серебристые кольца"></picture>
+          <div class="slide-copy"><span class="eyebrow">Новости банка</span><h2>Переводы без комиссии</h2><p>Между своими счетами или на другую карту Орбита Банка. Доступно в разделе переводов.</p>
+            <a href="transfers.html" class="button">Перейти к переводам</a>
+          </div>
+        </article>
+      </div>
+      </div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </section>
+    <section class="subsection"><h2>Быстрые действия</h2>
+      <div class="quick-grid">
+        <a class="quick" href="bank.html"><span class="service-icon icon-wallet" aria-hidden="true"></span><strong>Мой банк</strong><span>Баланс, вклады и история операций</span></a>
+        <a class="quick" href="transfers.html"><span class="service-icon icon-transfer" aria-hidden="true"></span><strong>Перевести</strong><span>На карту, за рубеж или между счетами</span></a>
+        <a class="quick" href="cards.html"><span class="service-icon icon-cards" aria-hidden="true"></span><strong>Выбрать карту</strong><span>Восемь карт с разными условиями</span></a>
+        <a class="quick" href="#reviews"><span class="service-icon icon-review" aria-hidden="true"></span><strong>Почитать отзывы</strong><span>Впечатления о сервисах банка</span></a>
+      </div>
+    </section>
+    <div class="home-tools subsection">
+      <section>
+        <h2>Конвертер валют</h2>
+        <label for="exchange-amount">Отдаю</label>
+        <div class="currency-row">
+          <input type="number" id="exchange-amount" min="0" max="1000000000" step="0.01" value="100000" required>
+          <select id="currency-from" aria-label="Исходная валюта"></select>
+        </div>
+        <button id="swap" class="card-link" type="button">⇅ Поменять местами</button>
+        <label for="converted">Получаю</label>
+        <div class="currency-row">
+          <output id="converted" for="exchange-amount currency-from currency-to"></output>
+          <select id="currency-to" aria-label="Итоговая валюта"></select>
+        </div>
+        <p id="exchange-note" class="muted" role="status"></p>
+      </section>
+      <section>
+        <h2>Подобрать карту</h2>
+        <form id="finder">
+          <label for="category">Где чаще покупаете?</label>
+          <select id="category"><option value="">Все категории</option></select>
+          <label for="budget">Обслуживание в месяц</label>
+          <select id="budget">
+            <option value="">Любая стоимость</option>
+            <option value="0">Бесплатно</option>
+            <option value="500">До 500 ₸ включительно</option>
+          </select>
+          <button class="button small">Подобрать карту</button>
+        </form>
+        <div id="matches" aria-live="polite"></div>
+      </section>
+    </div>
+    <section id="reviews" class="subsection">
+      <h2>Отзывы о сервисах</h2>
+      <div class="section-row">
+        <p id="average" class="muted"></p>
+        <select id="review-sort" aria-label="Порядок отзывов">
+          <option value="recent">Сначала новые</option>
+          <option value="high">Сначала высокая оценка</option>
+          <option value="low">Сначала низкая оценка</option>
+        </select>
+      </div>
+      <details class="review-editor">
+        <summary>Оставить отзыв</summary>
+        <form id="review-form">
+          <label for="nickname">Имя или псевдоним</label>
+          <input id="nickname" required maxlength="40" autocomplete="off">
+          <label for="stars">Оценка</label>
+          <select id="stars" required>
+            <option value="">Выберите оценку</option>
+            <option value="5">★★★★★ · 5</option>
+            <option value="4">★★★★ · 4</option>
+            <option value="3">★★★ · 3</option>
+            <option value="2">★★ · 2</option>
+            <option value="1">★ · 1</option>
+          </select>
+          <label for="review-body">Ваш отзыв</label>
+          <textarea id="review-body" rows="3" maxlength="300" required></textarea>
+          <button class="button small">Сохранить отзыв</button>
+        </form>
+      </details>
+      <p id="review-status" role="status" class="muted">Два учебных примера. Ваши отзывы сохраняются только в этом браузере.</p>
+      <div class="review-grid">
+        <figure><figcaption><span class="avatar" aria-hidden="true"></span><span><strong>Алия</strong><small>Каталог карт</small></span></figcaption><blockquote>Обычно беру кофе рядом с университетом. Нашла «Спутник» по слову «кафе» и сразу увидела, сколько стоит обслуживание.</blockquote></figure>
+        <figure><figcaption><span class="avatar" aria-hidden="true"></span><span><strong>Арман</strong><small>Накопления</small></span></figcaption><blockquote>Сравнил вклад на полгода и на год. Удобно, что в калькуляторе отдельно видны мои деньги и проценты.</blockquote></figure>
+      </div>
+    </section>
+    <section id="help" class="section help" aria-labelledby="help-title">
+      <h2 id="help-title">Частые вопросы</h2>
+      <div class="questions">
+        <h3><button class="question" aria-expanded="false" aria-controls="answer-cost">Сколько стоит обслуживание карты?</button></h3>
+        <p id="answer-cost" class="answer hidden">У «Спутника» обслуживание бесплатное. Для остальных карт стоимость за месяц указана в каталоге. Там же можно отсортировать карты по цене.</p>
+        <h3><button class="question" aria-expanded="false" aria-controls="answer-interest">Как считается доход по вкладу?</button></h3>
+        <p id="answer-interest" class="answer hidden">Умножьте сумму вклада на 12% и на долю года. Например, 100 000 ₸ за полгода принесут 6 000 ₸. Итоговая сумма составит 106 000 ₸.</p>
+        <h3><button class="question" aria-expanded="false" aria-controls="answer-data">Что происходит после заполнения заявки?</button></h3>
+        <p id="answer-data" class="answer hidden">Вы увидите подтверждение на экране, а поля очистятся. Это учебная форма. Сведения остаются в браузере, банковский продукт не оформляется.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><img width="32" height="32" src="images/mark.png" alt="">Орбита Банк</a></div></footer>
+</body>
+</html>

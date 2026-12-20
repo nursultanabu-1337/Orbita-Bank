@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог карт | Орбита Банк</title>
+  <link rel="icon" href="images/mark.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/application.js" defer></script>
+</head>
+<body id="top">
+  <header class="header"><div class="container header-inner">
+    <a class="brand" href="index.html"><img src="images/mark.png" width="38" height="38" alt="">Орбита Банк</a>
+    <nav id="navigation" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="bank.html">Мой банк</a>
+      <a href="transfers.html">Переводы</a>
+      <a href="cards.html" aria-current="page">Каталог карт</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-button" class="theme-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
+      <button id="menu-button" class="menu-button" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+  </div></header>
+  <main class="container page-content">
+    <section id="catalog" class="section catalog-page" aria-labelledby="catalog-title">
+      <div class="section-top">
+        <div><h1 id="catalog-title">Каталог карт</h1><p class="muted">Сравните кешбэк и стоимость обслуживания.</p></div>
+        <div class="catalog-tools">
+          <label>Поиск по картам<input id="search" type="search" placeholder="Название или категория"></label>
+          <label>Обслуживание<select id="sort"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label>
+        </div>
+      </div>
+      <div id="cards" class="card-list"></div>
+      <p id="empty" class="empty hidden" role="status">Таких карт не нашлось. Попробуйте «кафе» или «поездки».</p>
+    </section>
+    <section id="application" class="section application" aria-labelledby="application-title">
+      <div class="application-intro">
+        <h2 id="application-title">Оставить заявку</h2>
+        <p class="muted">Для демонстрации используйте вымышленные данные. Форма проверяет их в вашем браузере.</p>
+      </div>
+      <form id="application-form" novalidate>
+        <label for="product">Продукт</label>
+        <select id="product" name="product" required aria-describedby="product-error"><option value="">Выберите карту</option></select>
+        <p class="error" id="product-error"></p>
+        <div class="field-row">
+          <div><label for="client-name">Имя</label><input id="client-name" name="name" required placeholder="Например, Алия" aria-describedby="client-name-error"><p id="client-name-error" class="error"></p></div>
+          <div><label for="age">Возраст, лет</label><input type="number" id="age" name="age" min="18" step="1" required placeholder="От 18 лет" aria-describedby="age-error"><p id="age-error" class="error"></p></div>
+        </div>
+        <label for="comment">Комментарий <span class="optional">(по желанию)</span></label>
+        <textarea id="comment" name="comment" rows="3" maxlength="300" aria-describedby="counter"></textarea>
+        <div id="counter" class="counter">0 / 300</div>
+        <button class="button" type="submit">Подтвердить заявку</button>
+        <p id="success" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html"><img width="32" height="32" src="images/mark.png" alt="">Орбита Банк</a></div></footer>
+</body>
+</html>
