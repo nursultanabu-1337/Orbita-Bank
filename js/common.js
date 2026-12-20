@@ -1,4 +1,4 @@
-// Участник 1. На телефоне кнопка открывает меню, а выбор ссылки закрывает его.
+// На телефоне кнопка открывает меню, а выбор ссылки закрывает его.
 const menuButton = document.querySelector("#menu-button");
 const navigation = document.querySelector("#navigation");
 
@@ -21,7 +21,7 @@ navigation.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", closeMenu);
 });
 
-// Участник 2. Кнопка меняет тему, а localStorage запоминает выбор после перезагрузки.
+// Кнопка меняет тему, а localStorage запоминает выбор после перезагрузки.
 const themeButton = document.querySelector("#theme-button");
 
 function applyTheme(theme) {

@@ -20,7 +20,7 @@ balanceVisibilityButton.addEventListener("click", () => {
   renderBank();
 });
 
-// Участник 2. Баланс и история отражают переводы из учебного кабинета.
+// Баланс и история отражают переводы из учебного кабинета.
 function renderBank() {
   const accounts = readAccounts();
   document.querySelector("#balance-total").textContent = privateMoney(accounts.card + accounts.deposit);
@@ -88,9 +88,9 @@ function renderSavingsGoal() {
   document.querySelector("#goal-name-output").textContent = goal.name;
   document.querySelector("#goal-percent").textContent = progress + "%";
   document.querySelector("#goal-progress").style.width = progress + "%";
-  document.querySelector("#goal-current").textContent = "На вкладе " + money(deposit) + " из " + money(goal.amount) + ".";
-  document.querySelector("#goal-remaining").textContent = money(remaining);
-  document.querySelector("#goal-monthly").textContent = remaining === 0 ? "Цель достигнута" : money(monthly);
+  document.querySelector("#goal-current").textContent = "На вкладе " + privateMoney(deposit) + " из " + privateMoney(goal.amount) + ".";
+  document.querySelector("#goal-remaining").textContent = privateMoney(remaining);
+  document.querySelector("#goal-monthly").textContent = remaining === 0 ? "Цель достигнута" : privateMoney(monthly);
   document.querySelector("#goal-date-output").textContent = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long" }).format(new Date(goal.date + "T00:00:00"));
   empty.classList.add("hidden");
   details.classList.remove("hidden");
@@ -100,7 +100,7 @@ function validateSavingsGoal() {
   const today = new Date().toISOString().slice(0, 10);
   const nameMessage = goalNameInput.value.trim() === "" ? "Введите название цели." : "";
   const amount = Number(goalAmountInput.value);
-  const amountMessage = !Number.isInteger(amount) || amount < 10000 ? "Укажите сумму от 10 000 ₸ целым числом." : "";
+  const amountMessage = !goalAmountInput.validity.valid || !Number.isInteger(amount) || amount < 10000 ? "Укажите сумму от 10 000 ₸ с шагом 1 000 ₸." : "";
   const dateMessage = goalDateInput.value === "" || goalDateInput.value <= today ? "Выберите дату позже сегодняшнего дня." : "";
   showGoalError(goalNameInput, nameMessage);
   showGoalError(goalAmountInput, amountMessage);
@@ -123,5 +123,8 @@ goalForm.addEventListener("submit", (event) => {
   });
 });
 
-window.addEventListener("pageshow", renderBank);
+window.addEventListener("pageshow", () => {
+  renderBank();
+  refreshAccounts(renderBank);
+});
 window.addEventListener("storage", renderBank);

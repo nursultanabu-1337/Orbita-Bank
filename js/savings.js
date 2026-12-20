@@ -1,4 +1,4 @@
-// Участник 2. Считаем простые проценты при изменении суммы или срока.
+// Считаем простые проценты при изменении суммы или срока.
 const amountInput = document.querySelector("#amount");
 const monthsSelect = document.querySelector("#months");
 const amountLabel = document.querySelector("#amount-label");

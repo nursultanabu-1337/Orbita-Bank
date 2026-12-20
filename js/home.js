@@ -1,4 +1,4 @@
-// Участник 1. Соседние баннеры стоят по обе стороны от текущего.
+// Соседние баннеры стоят по обе стороны от текущего.
 const offers = document.querySelector("#offers");
 const viewport = offers.querySelector(".slides");
 const track = offers.querySelector(".slide-track");

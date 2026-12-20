@@ -53,8 +53,10 @@ const finder = document.querySelector("#finder");
 const category = document.querySelector("#category");
 const budget = document.querySelector("#budget");
 const matches = document.querySelector("#matches");
-const categories = new Set(products.map(product => product.category));
-for (const name of categories) category.add(new Option(name, name));
+loadProducts(() => {
+  const categories = new Set(products.map(product => product.category));
+  for (const name of categories) category.add(new Option(name, name));
+});
 
 finder.addEventListener("change", () => matches.replaceChildren());
 finder.addEventListener("submit", event => {

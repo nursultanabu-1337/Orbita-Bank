@@ -1,4 +1,4 @@
-// Участник 4. Строим карточки из массива и ищем по названию или категории.
+// Строим карточки из массива и ищем по названию или категории.
 const searchInput = document.querySelector("#search");
 const sortSelect = document.querySelector("#sort");
 const cardList = document.querySelector("#cards");
@@ -36,7 +36,7 @@ function createCard(product) {
   return article;
 }
 
-// Участник 4. Сортируем результаты поиска по цене обслуживания в обоих направлениях.
+// Сортируем результаты поиска по цене обслуживания в обоих направлениях.
 function sortCards(matches) {
   if (sortSelect.value === "asc") {
     matches.sort((a, b) => a.fee - b.fee);
@@ -54,7 +54,7 @@ function renderCards() {
   sortCards(matches);
   cardList.textContent = "";
   matches.forEach((product) => cardList.append(createCard(product)));
-  emptyMessage.classList.toggle("hidden", matches.length > 0);
+  emptyMessage.classList.toggle("hidden", !products.length || matches.length > 0);
 }
 
 searchInput.addEventListener("input", renderCards);
@@ -64,4 +64,9 @@ if (location.hash === "#sputnik") searchInput.value = "Спутник";
 if (location.hash === "#cinema") searchInput.value = "Кадр";
 const selectedCard = new URLSearchParams(location.search).get("card");
 if (selectedCard) searchInput.value = selectedCard;
-renderCards();
+window.addEventListener("DOMContentLoaded", () => {
+  loadProducts(() => {
+    renderCards();
+    populateProducts();
+  });
+});

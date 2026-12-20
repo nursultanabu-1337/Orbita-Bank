@@ -4,12 +4,15 @@ const productSelect = document.querySelector("#product");
 const success = document.querySelector("#success");
 const fields = form.querySelectorAll("[required]");
 
-products.forEach((product) => {
-  const option = document.createElement("option");
-  option.value = product.name;
-  option.textContent = "Карта «" + product.name + "»";
-  productSelect.append(option);
-});
+function populateProducts() {
+  productSelect.length = 1;
+  products.forEach((product) => {
+    const option = document.createElement("option");
+    option.value = product.name;
+    option.textContent = "Карта «" + product.name + "»";
+    productSelect.append(option);
+  });
+}
 
 document.addEventListener("click", (event) => {
   const product = event.target.dataset.product;
